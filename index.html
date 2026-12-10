@@ -175,7 +175,7 @@
   <header>
     <div>
       <h1>小堡的經期</h1>
-      <div class="sub" id="nextLine">下次經期預計 — 開始<small id="updated"></small></div>
+      <div class="sub" id="updated"></div>
     </div>
     <div style="position:relative"><button class="gear" id="gear" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <div class="menu" id="menu"></div>
@@ -303,7 +303,6 @@ document.getElementById('prev').onclick=()=>{document.getElementById('dayDetail'
 document.getElementById('next').onclick=()=>{document.getElementById('dayDetail').hidden=true;view.setMonth(view.getMonth()+1);renderCal();};
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error('讀不到 data.json');return r.json();}).then(j=>{
   DATA=j;
-  document.getElementById('nextLine').firstChild.textContent=`下次經期預計 ${fmt(j.next_period)}（${wd(j.next_period)}）開始`;
   document.getElementById('updated').textContent='資料更新：'+j.updated;
   document.getElementById('nextPeriod').textContent=fmt(j.next_period)+'（'+wd(j.next_period)+'）';
   document.getElementById('danger').textContent=fmt(j.danger_period.start)+' - '+fmt(j.danger_period.end);
