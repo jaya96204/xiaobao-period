@@ -155,6 +155,10 @@
   .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle}
   section{margin-top:24px}
   h2.sec{font-size:17px;margin:0 0 10px;font-weight:800}
+  .collapse-head{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+  .collapse-head .chev{color:var(--muted);font-size:15px;transition:transform .2s}
+  .collapse-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .list[hidden]{display:none}
   .list{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:4px 16px;box-shadow:var(--shadow)}
   .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
   .row:last-child{border-bottom:0}
@@ -201,7 +205,7 @@
     <div class="tags" id="ddTags"></div>
     <div id="ddSymptoms"></div>
   </div>
-  <section><h2 class="sec">過去的經期</h2><div class="list" id="history"></div></section>
+  <section><button class="collapse-head" id="histToggle" aria-expanded="false" aria-controls="history"><h2 class="sec" style="margin:0">過去的經期</h2><span class="chev">▾ 展開</span></button><div class="list" id="history" hidden style="margin-top:10px"></div></section>
   <section><h2 class="sec">耶比</h2><div class="list" id="yebi"></div></section>
   <p class="note">只讀分享版，不能新增或修改。資料來自 data.json，小堡在原本的 App 記下新日期、更新 data.json 後，重新打開這個連結就會看到最新內容，不用再傳新連結。</p>
   <p class="note err" id="err"></p>
@@ -226,6 +230,14 @@ function buildMenu(){
 }
 buildMenu();
 document.getElementById('gear').onclick=()=>menu.classList.toggle('open');
+document.getElementById('histToggle').onclick=()=>{
+  const list=document.getElementById('history');
+  const btn=document.getElementById('histToggle');
+  const open=list.hidden;
+  list.hidden=!open;
+  btn.setAttribute('aria-expanded',String(open));
+  btn.querySelector('.chev').textContent=open?'▴ 收起':'▾ 展開';
+};
 const savedTheme=localStorage.getItem('xb-theme');
 if(savedTheme && THEMES.some(([v])=>v===savedTheme)) document.body.dataset.theme=savedTheme;
 else { document.body.dataset.theme='berry'; localStorage.setItem('xb-theme','berry'); }
