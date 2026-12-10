@@ -91,7 +91,7 @@
   }
   .card .label{font-size:13px;color:var(--muted);letter-spacing:1px}
   .card .date{font-size:21px;font-weight:800;margin-top:8px;color:var(--accent);font-variant-numeric:tabular-nums}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 18px}
   .stat{
     background:var(--card);border:1px solid var(--border);border-radius:16px;
     padding:14px 8px;text-align:center;box-shadow:var(--shadow);
@@ -163,6 +163,18 @@
     background:var(--accent-soft);border-radius:999px;padding:3px 10px;
   }
   .note{font-size:12px;color:var(--faint);line-height:1.8;margin-top:24px}
+  .event-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+  .event-row:last-child{border-bottom:0}
+  .event-row .ev-title{font-size:14px}
+  .event-row .ev-warn{
+    flex:none;color:#fff;font-size:12px;font-weight:700;
+    background:var(--danger);border-radius:999px;padding:3px 10px;
+  }
+  .event-row .ev-ok{
+    flex:none;color:var(--muted);font-size:12px;font-weight:700;
+    background:var(--card-2);border-radius:999px;padding:3px 10px;
+  }
+  .events-note{margin:10px 0 0;font-size:14px;color:var(--muted)}
   .err{color:#ff9a8a}
 </style>
 </head>
@@ -184,7 +196,6 @@
   <div class="stats">
     <div class="stat"><b id="avgCycle">—</b><span>平均週期（天）</span></div>
     <div class="stat"><b id="avgPeriod">—</b><span>平均經期（天）</span></div>
-    <div class="stat"><b id="count">—</b><span>紀錄次數</span></div>
   </div>
   <div class="cal">
     <div class="nav"><button id="prev">‹ 上個月</button><h2 id="calTitle"></h2><button id="next">下個月 ›</button></div>
@@ -204,6 +215,7 @@
   </div>
   <section><h2 class="sec">過去的經期</h2><div class="list" id="history"></div></section>
   <section><h2 class="sec">耶比</h2><div class="list" id="yebi"></div></section>
+  <section><h2 class="sec">行程提醒</h2><div class="list" id="eventsList"></div><p class="events-note" id="eventsNote"></p></section>
   <p class="note">只讀分享版，不能新增或修改。資料來自 data.json，小堡在原本的 App 記下新日期、更新 data.json 後，重新打開這個連結就會看到最新內容，不用再傳新連結。</p>
   <p class="note err" id="err"></p>
 </div>
@@ -243,11 +255,13 @@ function showDay(s){
   const isFuture=DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4));
   const isDanger=inRange(s,DATA.danger_period.start,DATA.danger_period.end);
   const isYebi=(DATA.yebi_moments||[]).some(x=>x.date===s);
+  const dayEvents=(DATA.events||[]).filter(e=>e.date===s);
   if(isOv) tags.push('<span class="tag">排卵日</span>');
   if(isPeriod) tags.push('<span class="tag solid-period">經期</span>');
   else if(isFuture) tags.push('<span class="tag">預計經期</span>');
   else if(isDanger) tags.push('<span class="tag solid-danger">危險期</span>');
   if(isYebi) tags.push('<span class="tag">耶比 · 有防護</span>');
+  dayEvents.forEach(e=>tags.push('<span class="tag">行程：'+e.title+'</span>'));
   if(!tags.length) tags.push('<span class="tag">一般日子</span>');
   document.getElementById('ddDate').textContent=s.replaceAll('-','/')+'（'+wd(s)+'）';
   document.getElementById('ddTags').innerHTML=tags.join('');
@@ -259,6 +273,35 @@ function showDay(s){
   detail.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 document.getElementById('ddClose').onclick=()=>{document.getElementById('dayDetail').hidden=true;};
+function dayStatus(s){
+  // 回傳該天撞到的狀態（用於行程提醒），沒有則回傳 null
+  if(s===DATA.ovulation) return '排卵日（危險期）';
+  if(DATA.periods.some(p=>inRange(s,p.start,p.end))) return '經期';
+  if(DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4))) return '預計經期';
+  if(inRange(s,DATA.danger_period.start,DATA.danger_period.end)) return '危險期';
+  return null;
+}
+function renderEvents(){
+  const list=document.getElementById('eventsList');
+  const note=document.getElementById('eventsNote');
+  const events=[...(DATA.events||[])].sort((a,b)=>a.date<b.date?-1:1);
+  if(!events.length){
+    list.innerHTML='';
+    note.textContent='還沒有加入 TimeTree 行程，告訴小堡行程後會在這裡提醒';
+    return;
+  }
+  let clashes=0;
+  list.innerHTML=events.map(e=>{
+    const st=dayStatus(e.date);
+    if(st) clashes++;
+    const label=st ? `那天是${st}` : '那天是一般日子';
+    const cls=st ? 'ev-warn' : 'ev-ok';
+    return `<div class="event-row"><span class="ev-title">${e.date.replaceAll('-','/')}（${wd(e.date)}） ${e.title}</span><span class="${cls}">${label}</span></div>`;
+  }).join('');
+  note.textContent=clashes
+    ? `⚠️ 有 ${clashes} 個行程撞到經期／預計經期／危險期／排卵日，上面標紅色的就是`
+    : '目前沒有行程撞到經期或危險期';
+}
 function renderCal(){
   const y=view.getFullYear(), m=view.getMonth();
   document.getElementById('calTitle').textContent=`${y} 年 ${m+1} 月`;
@@ -298,12 +341,12 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error('讀不
   document.getElementById('danger').textContent=fmt(j.danger_period.start)+' - '+fmt(j.danger_period.end);
   document.getElementById('avgCycle').textContent=j.average_cycle_days;
   document.getElementById('avgPeriod').textContent=j.average_period_days;
-  document.getElementById('count').textContent=j.periods.length;
   document.getElementById('history').innerHTML=[...j.periods].reverse().map(p=>{
     const days=(new Date(p.end)-new Date(p.start))/86400000+1;
     return `<div class="row"><span>${p.start.replaceAll('-','/')} – ${p.end.replaceAll('-','/')}</span><span class="days">${days} 天</span></div>`;
   }).join('');
   document.getElementById('yebi').innerHTML=j.yebi_moments.map(x=>`<div class="row"><span>${x.date.replaceAll('-','/')}</span><span class="days">耶比 · 有防護</span></div>`).join('');
+  renderEvents();
   const last=new Date(j.last_period.start); view=new Date(last.getFullYear(),last.getMonth(),1);
   renderCal();
 }).catch(e=>{document.getElementById('err').textContent='目前讀不到最新資料：'+e.message;});
