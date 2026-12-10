@@ -11,7 +11,7 @@
     --ink:#fdeef1; --muted:#d8aab4; --faint:#a87e89;
     --accent:#ff7b94; --accent-soft:#4a1e2a;
     --period:#ff7b94; --period-ink:#ffffff; --future:#8a3a4d;
-    --danger:#9b2242; --ov:#9b2242; --ov-ring:#ffffff;
+    --danger:#a855f7; --danger-ink:#ffffff;
     --border:#4a2c34; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="coffee"]{
@@ -19,7 +19,7 @@
     --ink:#f6ede2; --muted:#cbb391; --faint:#a08a68;
     --accent:#c2966e; --accent-soft:#3d2c1c;
     --period:#c2966e; --period-ink:#2a1a0e; --future:#6e4f33;
-    --danger:#52301b; --ov:#52301b; --ov-ring:#ffffff;
+    --danger:#7dd3fc; --danger-ink:#0c2a3d;
     --border:#463a26; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="blue"]{
@@ -27,7 +27,7 @@
     --ink:#edf3fb; --muted:#a9c2e0; --faint:#7e9ab8;
     --accent:#76a9fa; --accent-soft:#22364f;
     --period:#76a9fa; --period-ink:#0e1f3d; --future:#3a5a8a;
-    --danger:#1e3d6e; --ov:#1e3d6e; --ov-ring:#ffffff;
+    --danger:#facc15; --danger-ink:#422006;
     --border:#2e3d4e; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="green"]{
@@ -35,7 +35,7 @@
     --ink:#eef6f0; --muted:#a9c6b2; --faint:#7ea38a;
     --accent:#84c19a; --accent-soft:#223a2c;
     --period:#84c19a; --period-ink:#122b1c; --future:#4a6e58;
-    --danger:#2b543d; --ov:#2b543d; --ov-ring:#ffffff;
+    --danger:#f9a8d4; --danger-ink:#571e38;
     --border:#2f4636; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="gray"]{
@@ -43,7 +43,7 @@
     --ink:#eef0f3; --muted:#b3bcc7; --faint:#8a94a1;
     --accent:#a8b2c1; --accent-soft:#2c333e;
     --period:#a8b2c1; --period-ink:#1d2126; --future:#5e6a78;
-    --danger:#424b57; --ov:#424b57; --ov-ring:#ffffff;
+    --danger:#f9a8d4; --danger-ink:#571e38;
     --border:#3a404a; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
@@ -117,8 +117,8 @@
   }
   .grid .d.period{background:var(--period);color:var(--period-ink);font-weight:600}
   .grid .d.future-period{background:var(--future);color:#f3ddd6;font-weight:600}
-  .grid .d.danger{background:var(--danger);color:#fff;font-weight:600}
-  .grid .d.ov{box-shadow:inset 0 0 0 2px var(--ov-ring)}
+  .grid .d.danger{background:var(--danger);color:var(--danger-ink);font-weight:600}
+  .grid .d.ov::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--danger-ink)}
   .grid .d.today{font-weight:800;font-size:17px}
   .grid .d.yebi::after{
     content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
@@ -143,7 +143,7 @@
     background:var(--accent-soft);color:var(--accent);
   }
   .day-detail .tag.solid-period{background:var(--period);color:var(--period-ink)}
-  .day-detail .tag.solid-danger{background:var(--danger);color:#fff}
+  .day-detail .tag.solid-danger{background:var(--danger);color:var(--danger-ink)}
   .day-detail .symptoms{margin:10px 0 0;padding-left:18px;line-height:1.9;font-size:14px}
   .day-detail .no-symptoms{margin:10px 0 0;font-size:14px;color:var(--muted)}
   .legend{
@@ -152,7 +152,6 @@
   }
   .legend .item{display:inline-flex;align-items:center;gap:6px}
   .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle}
-  .dot.ring{background:var(--danger);box-shadow:inset 0 0 0 2px var(--ov-ring)}
   section{margin-top:24px}
   h2.sec{font-size:17px;margin:0 0 10px;font-weight:800}
   .list{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:4px 16px;box-shadow:var(--shadow)}
@@ -167,7 +166,7 @@
   .event-row:last-child{border-bottom:0}
   .event-row .ev-title{font-size:14px}
   .event-row .ev-warn{
-    flex:none;color:#fff;font-size:12px;font-weight:700;
+    flex:none;color:var(--danger-ink);font-size:12px;font-weight:700;
     background:var(--danger);border-radius:999px;padding:3px 10px;
   }
   .event-row .ev-ok{
@@ -204,7 +203,7 @@
       <span class="item"><span class="dot" style="background:var(--period)"></span>經期</span>
       <span class="item"><span class="dot" style="background:var(--future)"></span>預計經期</span>
       <span class="item"><span class="dot" style="background:var(--danger)"></span>危險期</span>
-      <span class="item"><span class="dot ring"></span>排卵日</span>
+      <span class="item"><span class="dot" style="background:var(--danger);width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><span style="width:5px;height:5px;border-radius:50%;background:var(--danger-ink);display:block"></span></span>排卵日</span>
       <span class="item"><span class="dot" style="background:#f5c6d8"></span>耶比</span>
     </div>
   </div>
@@ -319,7 +318,7 @@ function renderCal(){
     if(p) el.classList.add('period');
     else if(DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4))) el.classList.add('future-period');
     else if(inRange(s,DATA.danger_period.start,DATA.danger_period.end)) el.classList.add('danger');
-    // 排卵日是疊加在底色上的圈圈，不移除底色
+    // 排卵日是疊加在底色上的下方小圓點，不移除底色
     if(s===DATA.ovulation) el.classList.add('ov');
     if(yebiDates.has(s)) el.classList.add('yebi');
     if(s===tstr) el.classList.add('today');
