@@ -283,15 +283,28 @@ else { document.body.dataset.theme='berry'; localStorage.setItem('xb-theme','ber
 const fmt=d=>{const [y,m,dd]=d.split('-');return `${Number(m)}/${Number(dd)}`;};
 const wd=d=>['日','一','二','三','四','五','六'][new Date(d+'T12:00:00').getDay()];
 let DATA=null, view=new Date(2026,11,1);
+// 往後推演一整年：從上次經期開始日 + 平均週期，算出接下來 12 次預計經期，
+// 每次的排卵日 = 預計開始 -14 天，危險期 = 排卵日 -5 天到 +1 天。
+// 資料一更新（last_period / 平均週期 / 平均經期），這裡就自動重算，不用寫死日期。
+let PROJ=[];
+function buildProjections(){
+  PROJ=[];
+  const cycle=DATA.average_cycle_days||26, plen=DATA.average_period_days||5;
+  for(let i=1;i<=12;i++){
+    const start=addDays(DATA.last_period.start, i*cycle);
+    const ov=addDays(start,-14);
+    PROJ.push({start, end:addDays(start,plen-1), ov, dangerStart:addDays(ov,-5), dangerEnd:addDays(ov,1)});
+  }
+}
 function inRange(d,s,e){return d>=s&&d<=e;}
 function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 function showDay(s){
   const detail=document.getElementById('dayDetail');
   const tags=[];
-  const isOv=s===DATA.ovulation;
+  const isOv=PROJ.some(c=>c.ov===s);
   const isPeriod=DATA.periods.some(p=>inRange(s,p.start,p.end));
-  const isFuture=DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4));
-  const isDanger=inRange(s,DATA.danger_period.start,DATA.danger_period.end);
+  const isFuture=PROJ.some(c=>inRange(s,c.start,c.end));
+  const isDanger=PROJ.some(c=>inRange(s,c.dangerStart,c.dangerEnd));
   const isYebi=(DATA.yebi_moments||[]).some(x=>x.date===s);
   if(isOv) tags.push('<span class="tag">排卵日</span>');
   if(isPeriod) tags.push('<span class="tag solid-period">經期</span>');
@@ -322,12 +335,12 @@ function renderCal(){
     const s=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const el=document.createElement('div'); el.className='d'; el.textContent=d;
     const p=DATA.periods.find(p=>inRange(s,p.start,p.end));
-    // 底色先填：經期 > 預計經期 > 危險期
+    // 底色先填：經期 > 預計經期 > 危險期（預計經期與危險期來自一整年的推演）
     if(p) el.classList.add('period');
-    else if(DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4))) el.classList.add('future-period');
-    else if(inRange(s,DATA.danger_period.start,DATA.danger_period.end)) el.classList.add('danger');
+    else if(PROJ.some(c=>inRange(s,c.start,c.end))) el.classList.add('future-period');
+    else if(PROJ.some(c=>inRange(s,c.dangerStart,c.dangerEnd))) el.classList.add('danger');
     // 排卵日是疊加在底色上的下方小圓點，不移除底色
-    if(s===DATA.ovulation) el.classList.add('ov');
+    if(PROJ.some(c=>c.ov===s)) el.classList.add('ov');
     if(yebiDates.has(s)) el.classList.add('yebi');
     if(s===tstr) el.classList.add('today');
     el.onclick=()=>{
@@ -342,9 +355,14 @@ document.getElementById('prev').onclick=()=>{document.getElementById('dayDetail'
 document.getElementById('next').onclick=()=>{document.getElementById('dayDetail').hidden=true;view.setMonth(view.getMonth()+1);renderCal();};
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error('讀不到 data.json');return r.json();}).then(j=>{
   DATA=j;
+  buildProjections();
   document.getElementById('updated').textContent='資料更新：'+j.updated;
-  document.getElementById('nextPeriod').textContent=fmt(j.next_period)+'（'+wd(j.next_period)+'）';
-  document.getElementById('danger').textContent=fmt(j.danger_period.start)+' - '+fmt(j.danger_period.end);
+  // 上方卡片：最近一次即將到來的預計經期 / 危險期（進行中的也算）
+  const now=new Date(); const todayStr=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const nextCyc=PROJ.find(c=>c.end>=todayStr)||PROJ[PROJ.length-1];
+  const nextDg=PROJ.find(c=>c.dangerEnd>=todayStr)||PROJ[PROJ.length-1];
+  document.getElementById('nextPeriod').textContent=fmt(nextCyc.start)+'（'+wd(nextCyc.start)+'）';
+  document.getElementById('danger').textContent=fmt(nextDg.dangerStart)+' - '+fmt(nextDg.dangerEnd);
   document.getElementById('avgCycle').textContent=j.average_cycle_days;
   document.getElementById('avgPeriod').textContent=j.average_period_days;
   renderHistory();
