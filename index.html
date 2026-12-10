@@ -6,46 +6,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小堡的經期</title>
 <style>
-  /* 預設：粉紅莓果（01） */
+  /* 預設：粉紅莓果（01）— 與自己用的 App 深色模式同值 */
   :root{
-    --bg:#221114; --card:#2e1a20; --card-2:#3a222a;
-    --ink:#fdeef1; --muted:#d8aab4; --faint:#a87e89;
-    --accent:#ff7b94; --accent-soft:#4a1e2a;
-    --period:#ff7b94; --period-ink:#ffffff; --future:#8a3a4d;
-    --danger:#8b6fa8; --danger-ink:#ffffff;
-    --border:#4a2c34; --shadow:0 8px 24px rgba(0,0,0,.35);
+    --bg:#1e1216; --card:#2c1b21; --card-2:#3b242c;
+    --ink:#fbe9ed; --muted:#c39ba6; --faint:#c39ba6;
+    --accent:#ff7b94; --accent-soft:#5c2436;
+    --period:#ff7b94; --period-ink:#2a0e18; --future:#5c2436;
+    --danger:#38304a; --danger-ink:#8b6fa8;
+    --border:#4a2e38; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="coffee"]{
-    --bg:#1d1610; --card:#2a2016; --card-2:#35281b;
-    --ink:#f6ede2; --muted:#cbb391; --faint:#a08a68;
-    --accent:#c2966e; --accent-soft:#3d2c1c;
-    --period:#c2966e; --period-ink:#2a1a0e; --future:#6e4f33;
-    --danger:#7dd3fc; --danger-ink:#0c2a3d;
-    --border:#463a26; --shadow:0 8px 24px rgba(0,0,0,.35);
+    --bg:#1c1510; --card:#2a2018; --card-2:#382b20;
+    --ink:#f3e9dc; --muted:#bfae99; --faint:#bfae99;
+    --accent:#c2966e; --accent-soft:#4a3421;
+    --period:#c2966e; --period-ink:#241505; --future:#4a3421;
+    --danger:#1e3a4a; --danger-ink:#7dd3fc;
+    --border:#473829; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="blue"]{
-    --bg:#111821; --card:#1b2530; --card-2:#22303d;
-    --ink:#edf3fb; --muted:#a9c2e0; --faint:#7e9ab8;
-    --accent:#76a9fa; --accent-soft:#22364f;
-    --period:#76a9fa; --period-ink:#0e1f3d; --future:#3a5a8a;
-    --danger:#facc15; --danger-ink:#422006;
-    --border:#2e3d4e; --shadow:0 8px 24px rgba(0,0,0,.35);
+    --bg:#0f1826; --card:#18263c; --card-2:#21334f;
+    --ink:#e6effc; --muted:#9db4d0; --faint:#9db4d0;
+    --accent:#76a9fa; --accent-soft:#243a5e;
+    --period:#76a9fa; --period-ink:#0a1e3d; --future:#243a5e;
+    --danger:#4a3f14; --danger-ink:#facc15;
+    --border:#2e4566; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="green"]{
-    --bg:#121a14; --card:#1d2a20; --card-2:#253527;
-    --ink:#eef6f0; --muted:#a9c6b2; --faint:#7ea38a;
-    --accent:#84c19a; --accent-soft:#223a2c;
-    --period:#84c19a; --period-ink:#122b1c; --future:#4a6e58;
-    --danger:#f9a8d4; --danger-ink:#571e38;
-    --border:#2f4636; --shadow:0 8px 24px rgba(0,0,0,.35);
+    --bg:#111c14; --card:#1b2b1f; --card-2:#263a2b;
+    --ink:#e6f2e8; --muted:#a3bda6; --faint:#a3bda6;
+    --accent:#84c19a; --accent-soft:#2a4533;
+    --period:#84c19a; --period-ink:#0e2416; --future:#2a4533;
+    --danger:#4d2a3d; --danger-ink:#f9a8d4;
+    --border:#33503a; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="gray"]{
-    --bg:#17191d; --card:#23272e; --card-2:#2c313a;
-    --ink:#eef0f3; --muted:#b3bcc7; --faint:#8a94a1;
-    --accent:#a8b2c1; --accent-soft:#2c333e;
-    --period:#a8b2c1; --period-ink:#1d2126; --future:#5e6a78;
-    --danger:#f9a8d4; --danger-ink:#571e38;
-    --border:#3a404a; --shadow:0 8px 24px rgba(0,0,0,.35);
+    --bg:#15181c; --card:#21262c; --card-2:#2d333b;
+    --ink:#e9edf1; --muted:#a8b2c1; --faint:#a8b2c1;
+    --accent:#a8b2c1; --accent-soft:#363e49;
+    --period:#a8b2c1; --period-ink:#1a2027; --future:#363e49;
+    --danger:#4d2a3d; --danger-ink:#f9a8d4;
+    --border:#3a424d; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   body{
@@ -119,11 +119,11 @@
   .grid .d.period{background:var(--period);color:var(--period-ink);font-weight:600}
   .grid .d.future-period{background:var(--future);color:#f3ddd6;font-weight:600}
   .grid .d.danger{background:var(--danger);color:var(--danger-ink);font-weight:600}
-  .grid .d.ov::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--danger-ink)}
+  .grid .d.ov::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:transparent;border:1.5px solid var(--danger-ink);box-sizing:border-box}
   .grid .d.today{font-weight:800;font-size:17px}
   .grid .d.yebi::after{
     content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
-    width:5px;height:5px;border-radius:50%;background:#f5c6d8;
+    width:6px;height:6px;border-radius:50%;background:#f5c6d8;
   }
   .grid .d{cursor:pointer}
   .grid .d.selected{outline:2px solid var(--accent);outline-offset:2px}
@@ -192,7 +192,7 @@
       <span class="item"><span class="dot" style="background:var(--period)"></span>經期</span>
       <span class="item"><span class="dot" style="background:var(--future)"></span>預計經期</span>
       <span class="item"><span class="dot" style="background:var(--danger)"></span>危險期</span>
-      <span class="item"><span class="dot" style="background:var(--danger);width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><span style="width:5px;height:5px;border-radius:50%;background:var(--danger-ink);display:block"></span></span>排卵日</span>
+      <span class="item"><span class="dot" style="background:var(--danger);width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:transparent;border:1.5px solid var(--danger-ink);box-sizing:border-box;display:block"></span></span>排卵日</span>
       <span class="item"><span class="dot" style="background:#f5c6d8"></span>耶比</span>
     </div>
   </div>
