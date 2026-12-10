@@ -5,59 +5,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小堡的經期</title>
 <style>
-  :root{ --bg:#fdf2f4; --card:#fff; --ink:#333; --muted:#888; --accent:#d96a8b; --accent-soft:#f6dbe3; --period:#e58aa5; --danger:#b388e8; --ov:#8b5cf6; }
-  body[data-theme="earth"]{ --bg:#f7f1e8; --card:#fffdf8; --accent:#a9805b; --accent-soft:#eadfce; --period:#c99b7a; --danger:#b08968; --ov:#8a6d4b; }
-  body[data-theme="morandi"]{ --bg:#f0efec; --card:#fff; --accent:#8a8f98; --accent-soft:#e2e3e6; --period:#a8aab0; --danger:#9b8fa8; --ov:#7c7290; }
-  body[data-theme="forest"]{ --bg:#eef3ec; --card:#fff; --accent:#4a7c59; --accent-soft:#d8e6da; --period:#7ba889; --danger:#6a9a7a; --ov:#3f6b4f; }
-  body[data-theme="ocean"]{ --bg:#eef4f8; --card:#fff; --accent:#4a7fa5; --accent-soft:#d8e6f0; --period:#7aa8c4; --danger:#6a9ab8; --ov:#3f6b8a; }
-  body[data-theme="sun"]{ --bg:#fdf6ec; --card:#fff; --accent:#d98a3d; --accent-soft:#f6e3cd; --period:#e8a866; --danger:#d98a3d; --ov:#b06a2a; }
+  /* 預設：深色玫瑰粉（與 Muse 分享版相同的深色設計） */
+  :root{
+    --bg:#1e1512; --card:#2b211d; --card-2:#332820;
+    --ink:#f7ece6; --muted:#c2aa9d; --faint:#9a8578;
+    --accent:#ef8a6d; --accent-soft:#4a2f26;
+    --period:#e87a63; --future:#7c4238;
+    --danger:#4d7a5c; --ov:#5da271; --ov-ring:#f7ece6;
+    --border:#453832; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="earth"]{
+    --bg:#1d1813; --card:#2a231b; --card-2:#332a1e;
+    --ink:#f6ede2; --muted:#c4ab8d; --faint:#9a8468;
+    --accent:#d9a06b; --accent-soft:#453222;
+    --period:#cf8f62; --future:#7a4a34;
+    --danger:#5c7a52; --ov:#6a9a5e; --ov-ring:#f6ede2;
+    --border:#443827; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="morandi"]{
+    --bg:#1c1d1f; --card:#2a2c2e; --card-2:#333638;
+    --ink:#f0eef0; --muted:#b8b4bc; --faint:#8f8b94;
+    --accent:#c2b3c9; --accent-soft:#403a45;
+    --period:#9a8fa8; --future:#5e5568;
+    --danger:#6a7a72; --ov:#7ba889; --ov-ring:#f0eef0;
+    --border:#414448; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="forest"]{
+    --bg:#141a15; --card:#1f2a21; --card-2:#263325;
+    --ink:#eef5ee; --muted:#aec4b0; --faint:#87a189;
+    --accent:#8ac49a; --accent-soft:#2c4232;
+    --period:#6a9a7a; --future:#3f5c48;
+    --danger:#4a7c59; --ov:#8ac49a; --ov-ring:#eef5ee;
+    --border:#33463a; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="ocean"]{
+    --bg:#131a1e; --card:#1f2a30; --card-2:#26343b;
+    --ink:#edf4f6; --muted:#abc3cc; --faint:#84a0ab;
+    --accent:#8ab8d0; --accent-soft:#2a3f49;
+    --period:#6a9ab8; --future:#3f5c6e;
+    --danger:#4a7c6e; --ov:#6ab8a0; --ov-ring:#edf4f6;
+    --border:#33454d; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="sun"]{
+    --bg:#1e1712; --card:#2b231a; --card-2:#352a1d;
+    --ink:#f8f0e2; --muted:#cbb391; --faint:#a08a68;
+    --accent:#ecb06a; --accent-soft:#473520;
+    --period:#d98a3d; --future:#7a4a28;
+    --danger:#6a8a4a; --ov:#a8b86a; --ov-ring:#f8f0e2;
+    --border:#463a26; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
-  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-  header{display:flex;align-items:flex-start;justify-content:space-between}
-  h1{font-size:24px;margin:4px 0 2px}
-  .sub{color:var(--muted);font-size:13px}
-  .gear{border:1px solid #ddd;background:var(--card);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
-  .menu{position:absolute;right:16px;top:64px;background:var(--card);border:1px solid #e5e5e5;border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:none;z-index:10}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 56px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:800;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.6}
+  .sub small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+  .gear{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--border);background:var(--card);color:var(--ink);
+    font-size:18px;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .menu{
+    position:absolute;right:0;top:48px;min-width:140px;
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:6px;box-shadow:var(--shadow);display:none;z-index:10;
+  }
   .menu.open{display:block}
-  .menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
-  .menu button:hover{background:var(--accent-soft)}
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-  .card{background:var(--card);border-radius:16px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-  .card .label{font-size:13px;color:var(--muted)}
-  .card .date{font-size:20px;font-weight:700;margin-top:6px;color:var(--accent)}
-  .stats{display:flex;gap:12px;margin:4px 0 18px}
-  .stat{flex:1;background:var(--card);border-radius:12px;padding:12px;text-align:center}
-  .stat b{font-size:18px;display:block}
+  .menu .menu-title{font-size:12px;color:var(--muted);padding:8px 10px 4px}
+  .menu button{
+    display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);
+    padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14px;
+    font-family:inherit;
+  }
+  .menu button:hover{background:var(--card-2)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 12px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:18px 14px;text-align:center;box-shadow:var(--shadow);
+  }
+  .card .label{font-size:13px;color:var(--muted);letter-spacing:1px}
+  .card .date{font-size:21px;font-weight:800;margin-top:8px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+  .stat{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:14px 8px;text-align:center;box-shadow:var(--shadow);
+  }
+  .stat b{font-size:20px;display:block;font-weight:800;font-variant-numeric:tabular-nums}
   .stat span{font-size:12px;color:var(--muted)}
-  .cal{background:var(--card);border-radius:16px;padding:16px}
-  .cal h2{font-size:16px;margin:0 0 4px}
-  .cal .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-  .cal .nav button{border:1px solid #ddd;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14px}
-  .grid .wd{color:var(--muted);font-size:12px;padding:6px 0}
-  .grid .d{padding:8px 0;border-radius:50%;position:relative}
-  .grid .d.period{background:var(--period);color:#fff}
-  .grid .d.danger{background:var(--danger);color:#fff;opacity:.75}
-  .grid .d.ov{outline:2px solid var(--ov);outline-offset:-2px}
-  .grid .d.today{font-weight:700;font-size:16px}
-  .grid .d.future-period{background:var(--period);opacity:.45;color:#fff}
-  .legend{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.9}
-  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
-  section{margin-top:20px}
-  h2.sec{font-size:16px;margin:0 0 8px}
-  .list{background:var(--card);border-radius:16px;padding:6px 16px}
-  .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0f0f0;font-variant-numeric:tabular-nums}
+  .cal{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:18px 16px 16px;box-shadow:var(--shadow);
+  }
+  .cal .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .cal .nav h2{font-size:17px;margin:0;font-weight:800}
+  .cal .nav button{
+    border:1px solid var(--border);background:var(--card-2);color:var(--ink);
+    border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;font-family:inherit;
+  }
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;text-align:center}
+  .grid .wd{color:var(--muted);font-size:12px;padding:4px 0 8px;font-weight:600}
+  .grid .d{
+    width:40px;height:40px;margin:0 auto;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-variant-numeric:tabular-nums;position:relative;
+  }
+  .grid .d.period{background:var(--period);color:#fff;font-weight:600}
+  .grid .d.future-period{background:var(--future);color:#f3ddd6;font-weight:600}
+  .grid .d.danger{background:var(--danger);color:#eef5ee;font-weight:600}
+  .grid .d.ov{background:var(--ov);color:#fff;font-weight:700;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ov-ring)}
+  .grid .d.today{font-weight:800;font-size:17px;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--accent)}
+  .grid .d.today.ov{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ov-ring)}
+  .grid .d.yebi::after{
+    content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
+    width:5px;height:5px;border-radius:50%;background:#f5c6d8;
+  }
+  .legend{
+    display:flex;flex-wrap:wrap;gap:6px 16px;
+    font-size:12px;color:var(--muted);margin-top:14px;line-height:1.9;
+  }
+  .legend .item{display:inline-flex;align-items:center;gap:6px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle}
+  .dot.ring{background:var(--ov);box-shadow:0 0 0 2px var(--ov-ring)}
+  section{margin-top:24px}
+  h2.sec{font-size:17px;margin:0 0 10px;font-weight:800}
+  .list{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:4px 16px;box-shadow:var(--shadow)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
   .row:last-child{border-bottom:0}
-  .row .days{color:var(--muted);font-size:13px}
-  .note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}
-  .err{color:#b00}
+  .row .days{
+    flex:none;color:var(--accent);font-size:12px;font-weight:700;
+    background:var(--accent-soft);border-radius:999px;padding:3px 10px;
+  }
+  .note{font-size:12px;color:var(--faint);line-height:1.8;margin-top:24px}
+  .err{color:#ff9a8a}
 </style>
 </head>
 <body data-theme="rose">
 <div class="wrap">
   <header>
-    <div><h1>小堡的經期</h1><div class="sub" id="updated"></div></div>
+    <div>
+      <h1>小堡的經期</h1>
+      <div class="sub" id="nextLine">下次經期預計 — 開始<small id="updated"></small></div>
+    </div>
     <div style="position:relative"><button class="gear" id="gear" aria-label="設定">⚙️</button>
       <div class="menu" id="menu"></div>
     </div>
@@ -75,11 +169,11 @@
     <div class="nav"><button id="prev">‹ 上個月</button><h2 id="calTitle"></h2><button id="next">下個月 ›</button></div>
     <div class="grid" id="grid"></div>
     <div class="legend">
-      <span class="dot" style="background:var(--period)"></span>經期
-      <span class="dot" style="background:var(--period);opacity:.45"></span>預計經期
-      <span class="dot" style="background:var(--danger)"></span>危險期
-      <span style="border:2px solid var(--ov);border-radius:50%;display:inline-block;width:10px;height:10px"></span>排卵日
-      <span style="font-weight:700">粗體大字</span>今天
+      <span class="item"><span class="dot" style="background:var(--period)"></span>經期</span>
+      <span class="item"><span class="dot" style="background:var(--future)"></span>預計經期</span>
+      <span class="item"><span class="dot" style="background:var(--danger)"></span>危險期</span>
+      <span class="item"><span class="dot ring"></span>排卵日</span>
+      <span class="item"><span class="dot" style="background:#f5c6d8"></span>耶比</span>
     </div>
   </div>
   <section><h2 class="sec">過去的經期</h2><div class="list" id="history"></div></section>
@@ -90,38 +184,57 @@
 <script>
 const THEMES=[["rose","玫瑰粉"],["earth","大地陶土"],["morandi","莫蘭迪"],["forest","森林綠"],["ocean","海洋藍"],["sun","暖陽橘"]];
 const menu=document.getElementById('menu');
-THEMES.forEach(([v,n])=>{const b=document.createElement('button');b.textContent=(localStorage.getItem('xb-theme')===v?'✓ ':'')+n;b.onclick=()=>{document.body.dataset.theme=v;localStorage.setItem('xb-theme',v);menu.classList.remove('open');location.reload();};menu.appendChild(b);});
+function buildMenu(){
+  menu.innerHTML='<div class="menu-title">配色</div>';
+  const saved=localStorage.getItem('xb-theme')||'rose';
+  THEMES.forEach(([v,n])=>{
+    const b=document.createElement('button');
+    b.textContent=(saved===v?'✓ ':'')+n;
+    b.onclick=()=>{
+      document.body.dataset.theme=v;
+      localStorage.setItem('xb-theme',v);
+      menu.classList.remove('open');
+      buildMenu();
+    };
+    menu.appendChild(b);
+  });
+}
+buildMenu();
 document.getElementById('gear').onclick=()=>menu.classList.toggle('open');
-const saved=localStorage.getItem('xb-theme'); if(saved) document.body.dataset.theme=saved;
-const fmt=d=>{const [y,m,dd]=d.split('-');return `${m}/${dd}`;};
+const savedTheme=localStorage.getItem('xb-theme');
+if(savedTheme) document.body.dataset.theme=savedTheme;
+const fmt=d=>{const [y,m,dd]=d.split('-');return `${Number(m)}/${Number(dd)}`;};
 const wd=d=>['日','一','二','三','四','五','六'][new Date(d+'T12:00:00').getDay()];
 let DATA=null, view=new Date(2026,11,1);
 function inRange(d,s,e){return d>=s&&d<=e;}
+function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 function renderCal(){
   const y=view.getFullYear(), m=view.getMonth();
   document.getElementById('calTitle').textContent=`${y} 年 ${m+1} 月`;
   const grid=document.getElementById('grid'); grid.innerHTML='';
-  ['日','一','二','三','四','五','六'].forEach(w=>{const c=document.createElement('div');c.className='wd';c.textContent=w;grid.appendChild(c);});
+  ['週日','週一','週二','週三','週四','週五','週六'].forEach(w=>{const c=document.createElement('div');c.className='wd';c.textContent=w;grid.appendChild(c);});
   const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
   for(let i=0;i<first;i++) grid.appendChild(document.createElement('div'));
   const today=new Date(); const tstr=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  const yebiDates=new Set((DATA.yebi_moments||[]).map(x=>x.date));
   for(let d=1;d<=days;d++){
     const s=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const el=document.createElement('div'); el.className='d'; el.textContent=d;
     const p=DATA.periods.find(p=>inRange(s,p.start,p.end));
-    if(p) el.classList.add('period');
-    else if(s===DATA.next_period || (DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4)))) el.classList.add('future-period');
-    else if(inRange(s,DATA.danger_period.start,DATA.danger_period.end)) el.classList.add('danger');
     if(s===DATA.ovulation) el.classList.add('ov');
+    else if(p) el.classList.add('period');
+    else if(DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4))) el.classList.add('future-period');
+    else if(inRange(s,DATA.danger_period.start,DATA.danger_period.end)) el.classList.add('danger');
+    if(yebiDates.has(s)) el.classList.add('yebi');
     if(s===tstr) el.classList.add('today');
     grid.appendChild(el);
   }
 }
-function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 document.getElementById('prev').onclick=()=>{view.setMonth(view.getMonth()-1);renderCal();};
 document.getElementById('next').onclick=()=>{view.setMonth(view.getMonth()+1);renderCal();};
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error('讀不到 data.json');return r.json();}).then(j=>{
   DATA=j;
+  document.getElementById('nextLine').firstChild.textContent=`下次經期預計 ${fmt(j.next_period)}（${wd(j.next_period)}）開始`;
   document.getElementById('updated').textContent='資料更新：'+j.updated;
   document.getElementById('ovulation').textContent=fmt(j.ovulation)+'（'+wd(j.ovulation)+'）';
   document.getElementById('danger').textContent=fmt(j.danger_period.start)+' - '+fmt(j.danger_period.end);
