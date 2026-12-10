@@ -5,54 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小堡的經期</title>
 <style>
-  /* 預設：深色玫瑰粉（與 Muse 分享版相同的深色設計） */
+  /* 預設：粉紅莓果（01） */
   :root{
-    --bg:#1e1512; --card:#2b211d; --card-2:#332820;
-    --ink:#f7ece6; --muted:#c2aa9d; --faint:#9a8578;
-    --accent:#d96a8b; --accent-soft:#552a3a;
-    --period:#e58aa5; --future:#7c3a52;
-    --danger:#9b7ed9; --ov:#c25a7e; --ov-ring:#f7ece6;
-    --border:#453832; --shadow:0 8px 24px rgba(0,0,0,.35);
+    --bg:#221114; --card:#2e1a20; --card-2:#3a222a;
+    --ink:#fdeef1; --muted:#d8aab4; --faint:#a87e89;
+    --accent:#ff7b94; --accent-soft:#4a1e2a;
+    --period:#ff7b94; --period-ink:#ffffff; --future:#8a3a4d;
+    --danger:#9b2242; --ov:#9b2242; --ov-ring:#9b2242;
+    --border:#4a2c34; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
-  body[data-theme="earth"]{
-    --bg:#1d1813; --card:#2a231b; --card-2:#332a1e;
-    --ink:#f6ede2; --muted:#c4ab8d; --faint:#9a8468;
-    --accent:#d9a06b; --accent-soft:#453222;
-    --period:#cf9b6e; --future:#7a4a34;
-    --danger:#7a9ab8; --ov:#8a5a7a; --ov-ring:#f6ede2;
-    --border:#443827; --shadow:0 8px 24px rgba(0,0,0,.35);
-  }
-  body[data-theme="morandi"]{
-    --bg:#1c1d1f; --card:#2a2c2e; --card-2:#333638;
-    --ink:#f0eef0; --muted:#b8b4bc; --faint:#8f8b94;
-    --accent:#b8a8c2; --accent-soft:#403a45;
-    --period:#9a8fa8; --future:#5e5568;
-    --danger:#b08a96; --ov:#977a2e; --ov-ring:#f0eef0;
-    --border:#414448; --shadow:0 8px 24px rgba(0,0,0,.35);
-  }
-  body[data-theme="forest"]{
-    --bg:#141a15; --card:#1f2a21; --card-2:#263325;
-    --ink:#eef5ee; --muted:#aec4b0; --faint:#87a189;
-    --accent:#8ac49a; --accent-soft:#2c4232;
-    --period:#6a9a7a; --future:#3f5c48;
-    --danger:#c98a5a; --ov:#7a5a9e; --ov-ring:#eef5ee;
-    --border:#33463a; --shadow:0 8px 24px rgba(0,0,0,.35);
-  }
-  body[data-theme="ocean"]{
-    --bg:#131a1e; --card:#1f2a30; --card-2:#26343b;
-    --ink:#edf4f6; --muted:#abc3cc; --faint:#84a0ab;
-    --accent:#8ab8d0; --accent-soft:#2a3f49;
-    --period:#6a9ab8; --future:#3f5c6e;
-    --danger:#c97a9e; --ov:#6a5a9e; --ov-ring:#edf4f6;
-    --border:#33454d; --shadow:0 8px 24px rgba(0,0,0,.35);
-  }
-  body[data-theme="sun"]{
-    --bg:#1e1712; --card:#2b231a; --card-2:#352a1d;
-    --ink:#f8f0e2; --muted:#cbb391; --faint:#a08a68;
-    --accent:#ecb06a; --accent-soft:#473520;
-    --period:#d98a3d; --future:#7a4a28;
-    --danger:#b06a8a; --ov:#5a7a9e; --ov-ring:#f8f0e2;
+  body[data-theme="coffee"]{
+    --bg:#1d1610; --card:#2a2016; --card-2:#35281b;
+    --ink:#f6ede2; --muted:#cbb391; --faint:#a08a68;
+    --accent:#c2966e; --accent-soft:#3d2c1c;
+    --period:#c2966e; --period-ink:#2a1a0e; --future:#6e4f33;
+    --danger:#52301b; --ov:#52301b; --ov-ring:#52301b;
     --border:#463a26; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="blue"]{
+    --bg:#111821; --card:#1b2530; --card-2:#22303d;
+    --ink:#edf3fb; --muted:#a9c2e0; --faint:#7e9ab8;
+    --accent:#76a9fa; --accent-soft:#22364f;
+    --period:#76a9fa; --period-ink:#0e1f3d; --future:#3a5a8a;
+    --danger:#1e3d6e; --ov:#1e3d6e; --ov-ring:#1e3d6e;
+    --border:#2e3d4e; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="green"]{
+    --bg:#121a14; --card:#1d2a20; --card-2:#253527;
+    --ink:#eef6f0; --muted:#a9c6b2; --faint:#7ea38a;
+    --accent:#84c19a; --accent-soft:#223a2c;
+    --period:#84c19a; --period-ink:#122b1c; --future:#4a6e58;
+    --danger:#2b543d; --ov:#2b543d; --ov-ring:#2b543d;
+    --border:#2f4636; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  body[data-theme="gray"]{
+    --bg:#17191d; --card:#23272e; --card-2:#2c313a;
+    --ink:#eef0f3; --muted:#b3bcc7; --faint:#8a94a1;
+    --accent:#a8b2c1; --accent-soft:#2c333e;
+    --period:#a8b2c1; --period-ink:#1d2126; --future:#5e6a78;
+    --danger:#424b57; --ov:#424b57; --ov-ring:#424b57;
+    --border:#3a404a; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   body{
@@ -123,7 +115,7 @@
     display:flex;align-items:center;justify-content:center;
     font-size:15px;font-variant-numeric:tabular-nums;position:relative;
   }
-  .grid .d.period{background:var(--period);color:#fff;font-weight:600}
+  .grid .d.period{background:var(--period);color:var(--period-ink);font-weight:600}
   .grid .d.future-period{background:var(--future);color:#f3ddd6;font-weight:600}
   .grid .d.danger{background:var(--danger);color:#fff;font-weight:600}
   .grid .d.ov{background:transparent;box-shadow:inset 0 0 0 2px var(--ov-ring)}
@@ -132,6 +124,28 @@
     content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
     width:5px;height:5px;border-radius:50%;background:#f5c6d8;
   }
+  .grid .d{cursor:pointer}
+  .grid .d.selected{outline:2px solid var(--accent);outline-offset:2px}
+  .day-detail{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:18px 16px;box-shadow:var(--shadow);margin-top:12px;
+  }
+  .day-detail[hidden]{display:none}
+  .day-detail .dd-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .day-detail h3{font-size:17px;margin:0;font-weight:800}
+  .day-detail .dd-close{
+    flex:none;border:1px solid var(--border);background:var(--card-2);color:var(--ink);
+    border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1;font-family:inherit;
+  }
+  .day-detail .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .day-detail .tag{
+    font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .day-detail .tag.solid-period{background:var(--period);color:var(--period-ink)}
+  .day-detail .tag.solid-danger{background:var(--danger);color:#fff}
+  .day-detail .symptoms{margin:10px 0 0;padding-left:18px;line-height:1.9;font-size:14px}
+  .day-detail .no-symptoms{margin:10px 0 0;font-size:14px;color:var(--muted)}
   .legend{
     display:flex;flex-wrap:wrap;gap:6px 16px;
     font-size:12px;color:var(--muted);margin-top:14px;line-height:1.9;
@@ -152,7 +166,7 @@
   .err{color:#ff9a8a}
 </style>
 </head>
-<body data-theme="rose">
+<body data-theme="berry">
 <div class="wrap">
   <header>
     <div>
@@ -183,17 +197,22 @@
       <span class="item"><span class="dot" style="background:#f5c6d8"></span>耶比</span>
     </div>
   </div>
+  <div class="day-detail" id="dayDetail" hidden>
+    <div class="dd-head"><h3 id="ddDate">—</h3><button class="dd-close" id="ddClose" aria-label="關閉">✕</button></div>
+    <div class="tags" id="ddTags"></div>
+    <div id="ddSymptoms"></div>
+  </div>
   <section><h2 class="sec">過去的經期</h2><div class="list" id="history"></div></section>
   <section><h2 class="sec">耶比</h2><div class="list" id="yebi"></div></section>
   <p class="note">只讀分享版，不能新增或修改。資料來自 data.json，小堡在原本的 App 記下新日期、更新 data.json 後，重新打開這個連結就會看到最新內容，不用再傳新連結。</p>
   <p class="note err" id="err"></p>
 </div>
 <script>
-const THEMES=[["rose","玫瑰粉","#d96a8b"],["earth","大地陶土","#d9a06b"],["morandi","莫蘭迪","#b8a8c2"],["forest","森林綠","#8ac49a"],["ocean","海洋藍","#8ab8d0"],["sun","暖陽橘","#ecb06a"]];
+const THEMES=[["berry","粉紅莓果","#ff7b94"],["coffee","濃醇咖啡","#c2966e"],["blue","靜謐藍色","#76a9fa"],["green","清新綠色","#84c19a"],["gray","質感灰色","#a8b2c1"]];
 const menu=document.getElementById('menu');
 function buildMenu(){
   menu.innerHTML='<div class="menu-title">配色</div>';
-  const saved=localStorage.getItem('xb-theme')||'rose';
+  const saved=THEMES.some(([v])=>v===(localStorage.getItem('xb-theme')||''))?localStorage.getItem('xb-theme'):'berry';
   THEMES.forEach(([v,n,swatch])=>{
     const b=document.createElement('button');
     b.innerHTML=`<span class="swatch" style="background:${swatch}"></span><span>${n}</span>`+(saved===v?'<span class="check">✓</span>':'');
@@ -209,12 +228,37 @@ function buildMenu(){
 buildMenu();
 document.getElementById('gear').onclick=()=>menu.classList.toggle('open');
 const savedTheme=localStorage.getItem('xb-theme');
-if(savedTheme) document.body.dataset.theme=savedTheme;
+if(savedTheme && THEMES.some(([v])=>v===savedTheme)) document.body.dataset.theme=savedTheme;
+else { document.body.dataset.theme='berry'; localStorage.setItem('xb-theme','berry'); }
 const fmt=d=>{const [y,m,dd]=d.split('-');return `${Number(m)}/${Number(dd)}`;};
 const wd=d=>['日','一','二','三','四','五','六'][new Date(d+'T12:00:00').getDay()];
 let DATA=null, view=new Date(2026,11,1);
 function inRange(d,s,e){return d>=s&&d<=e;}
 function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function showDay(s){
+  const detail=document.getElementById('dayDetail');
+  const tags=[];
+  const isOv=s===DATA.ovulation;
+  const isPeriod=DATA.periods.some(p=>inRange(s,p.start,p.end));
+  const isFuture=DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4));
+  const isDanger=inRange(s,DATA.danger_period.start,DATA.danger_period.end);
+  const isYebi=(DATA.yebi_moments||[]).some(x=>x.date===s);
+  if(isOv) tags.push('<span class="tag">排卵日</span>');
+  if(isPeriod) tags.push('<span class="tag solid-period">經期</span>');
+  else if(isFuture) tags.push('<span class="tag">預計經期</span>');
+  else if(isDanger) tags.push('<span class="tag solid-danger">危險期</span>');
+  if(isYebi) tags.push('<span class="tag">耶比 · 有防護</span>');
+  if(!tags.length) tags.push('<span class="tag">一般日子</span>');
+  document.getElementById('ddDate').textContent=s.replaceAll('-','/')+'（'+wd(s)+'）';
+  document.getElementById('ddTags').innerHTML=tags.join('');
+  const syms=((DATA.symptoms||{})[s])||[];
+  document.getElementById('ddSymptoms').innerHTML=syms.length
+    ? '<ul class="symptoms">'+syms.map(x=>`<li>${x}</li>`).join('')+'</ul>'
+    : '<p class="no-symptoms">當天沒有記錄症狀</p>';
+  detail.hidden=false;
+  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.getElementById('ddClose').onclick=()=>{document.getElementById('dayDetail').hidden=true;};
 function renderCal(){
   const y=view.getFullYear(), m=view.getMonth();
   document.getElementById('calTitle').textContent=`${y} 年 ${m+1} 月`;
@@ -234,11 +278,16 @@ function renderCal(){
     else if(inRange(s,DATA.danger_period.start,DATA.danger_period.end)) el.classList.add('danger');
     if(yebiDates.has(s)) el.classList.add('yebi');
     if(s===tstr) el.classList.add('today');
+    el.onclick=()=>{
+      document.querySelectorAll('.grid .d.selected').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      showDay(s);
+    };
     grid.appendChild(el);
   }
 }
-document.getElementById('prev').onclick=()=>{view.setMonth(view.getMonth()-1);renderCal();};
-document.getElementById('next').onclick=()=>{view.setMonth(view.getMonth()+1);renderCal();};
+document.getElementById('prev').onclick=()=>{document.getElementById('dayDetail').hidden=true;view.setMonth(view.getMonth()-1);renderCal();};
+document.getElementById('next').onclick=()=>{document.getElementById('dayDetail').hidden=true;view.setMonth(view.getMonth()+1);renderCal();};
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error('讀不到 data.json');return r.json();}).then(j=>{
   DATA=j;
   document.getElementById('nextLine').firstChild.textContent=`下次經期預計 ${fmt(j.next_period)}（${wd(j.next_period)}）開始`;
