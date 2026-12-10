@@ -322,6 +322,15 @@ function showDay(s){
   detail.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 document.getElementById('ddClose').onclick=()=>{document.getElementById('dayDetail').hidden=true;};
+// 點面板外面（月曆上方或其他空白處）也可以關掉面板；點月曆日期是換一天，不關；點面板裡面不關
+document.addEventListener('click',e=>{
+  const detail=document.getElementById('dayDetail');
+  if(detail.hidden) return;
+  if(detail.contains(e.target)) return;
+  if(e.target.closest('.grid')) return;
+  detail.hidden=true;
+  document.querySelectorAll('.grid .d.selected').forEach(x=>x.classList.remove('selected'));
+});
 function renderCal(){
   const y=view.getFullYear(), m=view.getMonth();
   document.getElementById('calTitle').textContent=`${y} 年 ${m+1} 月`;
