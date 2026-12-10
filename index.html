@@ -11,7 +11,7 @@
     --ink:#fdeef1; --muted:#d8aab4; --faint:#a87e89;
     --accent:#ff7b94; --accent-soft:#4a1e2a;
     --period:#ff7b94; --period-ink:#ffffff; --future:#8a3a4d;
-    --danger:#9b2242; --ov:#9b2242; --ov-ring:#9b2242;
+    --danger:#9b2242; --ov:#9b2242; --ov-ring:#ffffff;
     --border:#4a2c34; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="coffee"]{
@@ -19,7 +19,7 @@
     --ink:#f6ede2; --muted:#cbb391; --faint:#a08a68;
     --accent:#c2966e; --accent-soft:#3d2c1c;
     --period:#c2966e; --period-ink:#2a1a0e; --future:#6e4f33;
-    --danger:#52301b; --ov:#52301b; --ov-ring:#52301b;
+    --danger:#52301b; --ov:#52301b; --ov-ring:#ffffff;
     --border:#463a26; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="blue"]{
@@ -27,7 +27,7 @@
     --ink:#edf3fb; --muted:#a9c2e0; --faint:#7e9ab8;
     --accent:#76a9fa; --accent-soft:#22364f;
     --period:#76a9fa; --period-ink:#0e1f3d; --future:#3a5a8a;
-    --danger:#1e3d6e; --ov:#1e3d6e; --ov-ring:#1e3d6e;
+    --danger:#1e3d6e; --ov:#1e3d6e; --ov-ring:#ffffff;
     --border:#2e3d4e; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="green"]{
@@ -35,7 +35,7 @@
     --ink:#eef6f0; --muted:#a9c6b2; --faint:#7ea38a;
     --accent:#84c19a; --accent-soft:#223a2c;
     --period:#84c19a; --period-ink:#122b1c; --future:#4a6e58;
-    --danger:#2b543d; --ov:#2b543d; --ov-ring:#2b543d;
+    --danger:#2b543d; --ov:#2b543d; --ov-ring:#ffffff;
     --border:#2f4636; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="gray"]{
@@ -43,7 +43,7 @@
     --ink:#eef0f3; --muted:#b3bcc7; --faint:#8a94a1;
     --accent:#a8b2c1; --accent-soft:#2c333e;
     --period:#a8b2c1; --period-ink:#1d2126; --future:#5e6a78;
-    --danger:#424b57; --ov:#424b57; --ov-ring:#424b57;
+    --danger:#424b57; --ov:#424b57; --ov-ring:#ffffff;
     --border:#3a404a; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
@@ -118,7 +118,7 @@
   .grid .d.period{background:var(--period);color:var(--period-ink);font-weight:600}
   .grid .d.future-period{background:var(--future);color:#f3ddd6;font-weight:600}
   .grid .d.danger{background:var(--danger);color:#fff;font-weight:600}
-  .grid .d.ov{background:transparent;box-shadow:inset 0 0 0 2px var(--ov-ring)}
+  .grid .d.ov{box-shadow:inset 0 0 0 2px var(--ov-ring)}
   .grid .d.today{font-weight:800;font-size:17px}
   .grid .d.yebi::after{
     content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
@@ -152,7 +152,7 @@
   }
   .legend .item{display:inline-flex;align-items:center;gap:6px}
   .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle}
-  .dot.ring{background:transparent;box-shadow:inset 0 0 0 2px var(--ov-ring)}
+  .dot.ring{background:var(--danger);box-shadow:inset 0 0 0 2px var(--ov-ring)}
   section{margin-top:24px}
   h2.sec{font-size:17px;margin:0 0 10px;font-weight:800}
   .list{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:4px 16px;box-shadow:var(--shadow)}
@@ -272,10 +272,12 @@ function renderCal(){
     const s=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const el=document.createElement('div'); el.className='d'; el.textContent=d;
     const p=DATA.periods.find(p=>inRange(s,p.start,p.end));
-    if(s===DATA.ovulation) el.classList.add('ov');
-    else if(p) el.classList.add('period');
+    // 底色先填：經期 > 預計經期 > 危險期
+    if(p) el.classList.add('period');
     else if(DATA.next_period && inRange(s,DATA.next_period,addDays(DATA.next_period,4))) el.classList.add('future-period');
     else if(inRange(s,DATA.danger_period.start,DATA.danger_period.end)) el.classList.add('danger');
+    // 排卵日是疊加在底色上的圈圈，不移除底色
+    if(s===DATA.ovulation) el.classList.add('ov');
     if(yebiDates.has(s)) el.classList.add('yebi');
     if(s===tstr) el.classList.add('today');
     el.onclick=()=>{
