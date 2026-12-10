@@ -68,9 +68,12 @@
   .sub small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
   .gear{
     flex:none;width:38px;height:38px;border-radius:50%;
-    border:1px solid var(--border);background:var(--card);color:var(--ink);
-    font-size:18px;cursor:pointer;box-shadow:var(--shadow);
+    border:1.5px solid var(--accent);background:var(--card);color:var(--accent);
+    cursor:pointer;box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;padding:0;
   }
+  .gear svg{width:20px;height:20px;display:block}
+  .gear:hover{background:var(--card-2)}
   .menu{
     position:absolute;right:0;top:48px;min-width:140px;
     background:var(--card);border:1px solid var(--border);border-radius:14px;
@@ -79,11 +82,16 @@
   .menu.open{display:block}
   .menu .menu-title{font-size:12px;color:var(--muted);padding:8px 10px 4px}
   .menu button{
-    display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:none;color:var(--ink);
     padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14px;
     font-family:inherit;
   }
   .menu button:hover{background:var(--card-2)}
+  .menu button .swatch{
+    flex:none;width:14px;height:14px;border-radius:4px;
+    border:1px solid rgba(255,255,255,.35);
+  }
+  .menu button .check{margin-left:auto;color:var(--accent);font-weight:700}
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 12px}
   .card{
     background:var(--card);border:1px solid var(--border);border-radius:20px;
@@ -152,7 +160,7 @@
       <h1>小堡的經期</h1>
       <div class="sub" id="nextLine">下次經期預計 — 開始<small id="updated"></small></div>
     </div>
-    <div style="position:relative"><button class="gear" id="gear" aria-label="設定">⚙️</button>
+    <div style="position:relative"><button class="gear" id="gear" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <div class="menu" id="menu"></div>
     </div>
   </header>
@@ -182,14 +190,14 @@
   <p class="note err" id="err"></p>
 </div>
 <script>
-const THEMES=[["rose","玫瑰粉"],["earth","大地陶土"],["morandi","莫蘭迪"],["forest","森林綠"],["ocean","海洋藍"],["sun","暖陽橘"]];
+const THEMES=[["rose","玫瑰粉","#ef8a6d"],["earth","大地陶土","#d9a06b"],["morandi","莫蘭迪","#c2b3c9"],["forest","森林綠","#8ac49a"],["ocean","海洋藍","#8ab8d0"],["sun","暖陽橘","#ecb06a"]];
 const menu=document.getElementById('menu');
 function buildMenu(){
   menu.innerHTML='<div class="menu-title">配色</div>';
   const saved=localStorage.getItem('xb-theme')||'rose';
-  THEMES.forEach(([v,n])=>{
+  THEMES.forEach(([v,n,swatch])=>{
     const b=document.createElement('button');
-    b.textContent=(saved===v?'✓ ':'')+n;
+    b.innerHTML=`<span class="swatch" style="background:${swatch}"></span><span>${n}</span>`+(saved===v?'<span class="check">✓</span>':'');
     b.onclick=()=>{
       document.body.dataset.theme=v;
       localStorage.setItem('xb-theme',v);
