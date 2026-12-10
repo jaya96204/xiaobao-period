@@ -123,17 +123,5 @@
       "有點便秘"
     ]
   },
-  "events": [
-    {"date": "2026-12-11", "title": "去公司，10:30 上半月 Social Performance Report，約時間討論 LNY", "source": "TimeTree"},
-    {"date": "2026-12-12", "title": "Skz，發布之前 Threads 的 teaser 到 FB", "source": "TimeTree"},
-    {"date": "2026-12-13", "title": "法兒", "source": "TimeTree"},
-    {"date": "2026-12-15", "title": "母鳥電影，14:00 Social Monthly Sharing 整月報", "source": "TimeTree"},
-    {"date": "2026-12-19", "title": "高雄，發布標籤多樣性", "source": "TimeTree"},
-    {"date": "2026-12-20", "title": "高雄", "source": "TimeTree"},
-    {"date": "2026-12-23", "title": "LNY kickoff 上檔、Introduction 新生訓練", "source": "TimeTree"},
-    {"date": "2026-12-25", "title": "聖誕節，國定假日", "source": "TimeTree"},
-    {"date": "2026-12-31", "title": "跨年夜，晚上去宜蘭", "source": "TimeTree"},
-    {"date": "2027-01-01", "title": "發布 L3 kick off - LNY offer", "source": "TimeTree"}
-  ],
   "note": "2024-10-27 那次只有 2 天、與下一筆相隔 342 天，只留作歷史，不計入平均週期。2026-12-02 在 Apple Health 匯出檔裡只有開始日，結束日 12-06 是小堡本人補充的。"
 }
