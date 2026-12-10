@@ -190,7 +190,7 @@
     </div>
   </header>
   <div class="cards">
-    <div class="card"><div class="label">排卵日</div><div class="date" id="ovulation">—</div></div>
+    <div class="card"><div class="label">下次經期</div><div class="date" id="nextPeriod">—</div></div>
     <div class="card"><div class="label">危險期</div><div class="date" id="danger">—</div></div>
   </div>
   <div class="stats">
@@ -337,7 +337,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error('讀不
   DATA=j;
   document.getElementById('nextLine').firstChild.textContent=`下次經期預計 ${fmt(j.next_period)}（${wd(j.next_period)}）開始`;
   document.getElementById('updated').textContent='資料更新：'+j.updated;
-  document.getElementById('ovulation').textContent=fmt(j.ovulation)+'（'+wd(j.ovulation)+'）';
+  document.getElementById('nextPeriod').textContent=fmt(j.next_period)+'（'+wd(j.next_period)+'）';
   document.getElementById('danger').textContent=fmt(j.danger_period.start)+' - '+fmt(j.danger_period.end);
   document.getElementById('avgCycle').textContent=j.average_cycle_days;
   document.getElementById('avgPeriod').textContent=j.average_period_days;
