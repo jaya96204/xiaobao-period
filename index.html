@@ -9,25 +9,25 @@
   :root{
     --bg:#1e1512; --card:#2b211d; --card-2:#332820;
     --ink:#f7ece6; --muted:#c2aa9d; --faint:#9a8578;
-    --accent:#ef8a6d; --accent-soft:#4a2f26;
-    --period:#e87a63; --future:#7c4238;
-    --danger:#4d7a5c; --ov:#5da271; --ov-ring:#f7ece6;
+    --accent:#d96a8b; --accent-soft:#552a3a;
+    --period:#e58aa5; --future:#7c3a52;
+    --danger:#9b7ed9; --ov:#c25a7e; --ov-ring:#f7ece6;
     --border:#453832; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="earth"]{
     --bg:#1d1813; --card:#2a231b; --card-2:#332a1e;
     --ink:#f6ede2; --muted:#c4ab8d; --faint:#9a8468;
     --accent:#d9a06b; --accent-soft:#453222;
-    --period:#cf8f62; --future:#7a4a34;
-    --danger:#5c7a52; --ov:#6a9a5e; --ov-ring:#f6ede2;
+    --period:#cf9b6e; --future:#7a4a34;
+    --danger:#7a9ab8; --ov:#8a5a7a; --ov-ring:#f6ede2;
     --border:#443827; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="morandi"]{
     --bg:#1c1d1f; --card:#2a2c2e; --card-2:#333638;
     --ink:#f0eef0; --muted:#b8b4bc; --faint:#8f8b94;
-    --accent:#c2b3c9; --accent-soft:#403a45;
+    --accent:#b8a8c2; --accent-soft:#403a45;
     --period:#9a8fa8; --future:#5e5568;
-    --danger:#6a7a72; --ov:#7ba889; --ov-ring:#f0eef0;
+    --danger:#b08a96; --ov:#977a2e; --ov-ring:#f0eef0;
     --border:#414448; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="forest"]{
@@ -35,7 +35,7 @@
     --ink:#eef5ee; --muted:#aec4b0; --faint:#87a189;
     --accent:#8ac49a; --accent-soft:#2c4232;
     --period:#6a9a7a; --future:#3f5c48;
-    --danger:#4a7c59; --ov:#8ac49a; --ov-ring:#eef5ee;
+    --danger:#c98a5a; --ov:#7a5a9e; --ov-ring:#eef5ee;
     --border:#33463a; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="ocean"]{
@@ -43,7 +43,7 @@
     --ink:#edf4f6; --muted:#abc3cc; --faint:#84a0ab;
     --accent:#8ab8d0; --accent-soft:#2a3f49;
     --period:#6a9ab8; --future:#3f5c6e;
-    --danger:#4a7c6e; --ov:#6ab8a0; --ov-ring:#edf4f6;
+    --danger:#c97a9e; --ov:#6a5a9e; --ov-ring:#edf4f6;
     --border:#33454d; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   body[data-theme="sun"]{
@@ -51,7 +51,7 @@
     --ink:#f8f0e2; --muted:#cbb391; --faint:#a08a68;
     --accent:#ecb06a; --accent-soft:#473520;
     --period:#d98a3d; --future:#7a4a28;
-    --danger:#6a8a4a; --ov:#a8b86a; --ov-ring:#f8f0e2;
+    --danger:#b06a8a; --ov:#5a7a9e; --ov-ring:#f8f0e2;
     --border:#463a26; --shadow:0 8px 24px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
@@ -125,7 +125,7 @@
   }
   .grid .d.period{background:var(--period);color:#fff;font-weight:600}
   .grid .d.future-period{background:var(--future);color:#f3ddd6;font-weight:600}
-  .grid .d.danger{background:var(--danger);color:#eef5ee;font-weight:600}
+  .grid .d.danger{background:var(--danger);color:#fff;font-weight:600}
   .grid .d.ov{background:var(--ov);color:#fff;font-weight:700;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ov-ring)}
   .grid .d.today{font-weight:800;font-size:17px;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--accent)}
   .grid .d.today.ov{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ov-ring)}
@@ -190,7 +190,7 @@
   <p class="note err" id="err"></p>
 </div>
 <script>
-const THEMES=[["rose","玫瑰粉","#ef8a6d"],["earth","大地陶土","#d9a06b"],["morandi","莫蘭迪","#c2b3c9"],["forest","森林綠","#8ac49a"],["ocean","海洋藍","#8ab8d0"],["sun","暖陽橘","#ecb06a"]];
+const THEMES=[["rose","玫瑰粉","#d96a8b"],["earth","大地陶土","#d9a06b"],["morandi","莫蘭迪","#b8a8c2"],["forest","森林綠","#8ac49a"],["ocean","海洋藍","#8ab8d0"],["sun","暖陽橘","#ecb06a"]];
 const menu=document.getElementById('menu');
 function buildMenu(){
   menu.innerHTML='<div class="menu-title">配色</div>';
